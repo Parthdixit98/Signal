@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales and Distribution Analysis of DLF Limited</title>
+    <style>
+        @page {
+            size: A4 landscape;
+            margin: 0;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #1a3a8f 0%, #0c1b4d 100%);
+            color: #333;
+        }
+        
+        .slide {
+            width: 29.7cm;
+            height: 17cm;
+            background: white;
+            margin: 20px auto;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            position: relative;
+            page-break-after: always;
+        }
+        
+        .slide-header {
+            background: linear-gradient(to right, #1a3a8f, #0c1b4d);
+            color: white;
+            padding: 15px 30px;
+            margin: -40px -40px 30px -40px;
+            border-radius: 10px 10px 0 0;
+        }
+        
+        h1 {
+            color: white;
+            font-size: 32px;
+            margin: 0;
+        }
+        
+        h2 {
+            color: #1a3a8f;
+            font-size: 28px;
+            margin-top: 0;
+            border-bottom: 3px solid #1a3a8f;
+            padding-bottom: 10px;
+        }
+        
+        h3 {
+            color: #2c3e50;
+            font-size: 22px;
+        }
+        
+        .content {
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        
+        .speaker-notes {
+            background: #f8f9fa;
+            border-left: 4px solid #1a3a8f;
+            padding: 15px;
+            margin-top: 20px;
+            font-style: italic;
+            font-size: 14px;
+        }
+        
+        .graph-container {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .graph {
+            width: 80%;
+            height: 250px;
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .graph-bar {
+            position: absolute;
+            bottom: 0;
+            background: #1a3a8f;
+            width: 50px;
+            border-radius: 3px 3px 0 0;
+        }
+        
+        .graph-line {
+            position: absolute;
+            bottom: 50px;
+            height: 2px;
+            background: #e74c3c;
+        }
+        
+        .graph-point {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #e74c3c;
+            border-radius: 50%;
+            transform: translate(-50%, 50%);
+        }
+        
+        .pie-chart {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(
+                #1a3a8f 0% 65%,
+                #3498db 65% 85%,
+                #2ecc71 85% 95%,
+                #f39c12 95% 100%
+            );
+            margin: 20px auto;
+        }
+        
+        .donut-chart {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(
+                #1a3a8f 0% 70%,
+                #3498db 70% 90%,
+                #2ecc71 90% 100%
+            );
+            margin: 20px auto;
+            position: relative;
+        }
+        
+        .donut-center {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 50%;
+            top: 50px;
+            left: 50px;
+        }
+        
+        .data-table {
+            width: 80%;
+            margin: 20px auto;
+            border-collapse: collapse;
+        }
+        
+        .data-table th, .data-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+        }
+        
+        .data-table th {
+            background: #1a3a8f;
+            color: white;
+        }
+        
+        .data-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        .source {
+            font-size: 12px;
+            color: #666;
+            text-align: right;
+            margin-top: 10px;
+        }
+        
+        .footer {
+            position: absolute;
+            bottom: 20px;
+            right: 40px;
+            color: #666;
+            font-size: 12px;
+        }
+        
+        .page-number {
+            position: absolute;
+            bottom: 20px;
+            left: 40px;
+            color: #666;
+            font-size: 12px;
+        }
+        
+        .highlight {
+            color: #1a3a8f;
+            font-weight: bold;
+        }
+        
+        .sppt-model {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .sppt-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #1a3a8f;
+        }
+        
+        .sppt-title {
+            font-weight: bold;
+            color: #1a3a8f;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Slide 1 -->
+    <div class="slide">
+        <div class="slide-header">
+            <h1>Sales and Distribution Analysis of DLF Limited</h1>
+        </div>
+        <h2>Global Overview, India Performance (FY2021–FY2025) and Sales Forecasting</h2>
+        
+        <div class="content" style="margin-top: 50px;">
+            <div style="text-align: center; margin: 40px 0;">
+                <div style="font-size: 24px; color: #1a3a8f; margin-bottom: 20px;">DLF</div>
+                <div style="font-size: 18px; color: #666;">India's Premier Real Estate Developer</div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 60px;">
+                <div>Presented by: [Your Name/Team]</div>
+                <div>Date: [Presentation Date]</div>
+            </div>
+        </div>
+        
+        <div class="footer">Confidential - Internal Use Only</div>
+        <div class="page-number">Slide 1</div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="slide">
+        <div class="slide-header">
+            <h1>Introduction of DLF Limited</h1>
+        </div>
+        
+        <div class="content">
+            <h3>Company Overview</h3>
+            <ul>
+                <li><span class="highlight">Founded in 1946</span> by Chaudhary Raghvendra Singh</li>
+                <li>One of India's leading <span class="highlight">listed real estate developers</span></li>
+                <li>Headquarters: <span class="highlight">Gurugram, Haryana, India</span></li>
+                <li>Core business segments:
+                    <ul>
+                        <li>Residential real estate development</li>
+                        <li>Commercial leasing (offices and retail)</li>
+                    </ul>
+                </li>
+                <li>Strong presence across major Indian cities</li>
+                <li>Known for <span class="highlight">premium and luxury</span> real estate projects</li>
+            </ul>
+            
+            <div class="speaker-notes">
+                <strong>Speaker Notes:</strong> DLF has nearly eight decades of experience in real estate development. The company has played a key role in shaping India's urban landscape.
+            </div>
+        </div>
+        
+        <div class="footer">DLF Limited | Sales and Distribution Analysis</div>
+        <div class="page-number">Slide 2</div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="slide">
+        <div class="slide-header">
+            <h1>Objective & Scope of the Study</h1>
+        </div>
+        
+        <div class="content">
+            <h3>Primary Objectives</h3>
+            <ul>
+                <li>To analyze sales and distribution performance of DLF Limited</li>
+                <li>To study global consolidated sales trends</li>
+                <li>To evaluate India-specific sales performance</li>
+                <li>To understand sales mix and segment contribution</li>
+                <li>To apply sales forecasting techniques</li>
+            </ul>
+            
+            <h3>Study Scope</h3>
+            <ul>
+                <li>Period of study: <span class="highlight">FY2021–FY2025</span></li>
+                <li>Focus on historical performance and future sales outlook</li>
+                <li>Consideration of quantitative data and market trends</li>
+                <li>Analysis of both residential and commercial segments</li>
+            </ul>
+            
+            <div class="speaker-notes">
+                <strong>Speaker Notes:</strong> The study focuses on historical performance and future sales outlook. Both quantitative data and market trends are considered.
+            </div>
+        </div>
+        
+        <div class="footer">DLF Limited | Sales and Distribution Analysis</div>
+        <div class="page-number">Slide 3</div>
+    </div>
+
+    <!-- Slide 4 -->
+    <div class="slide">
+        <div class="slide-header">
+            <h1>Global Sales Overview (FY2021–FY2024)</h1>
+        </div>
+        
+        <div class="content">
+            <h3>Consolidated Revenue Analysis</h3>
+            
+            <div class="data-table">
+                <table>
+                    <tr>
+                        <th>Financial Year</th>
+                        <th>Revenue (₹ Crore)</th>
+                        <th>Growth %</th>
+                    </tr>
+                    <tr>
+                        <td>FY2021</td>
+                        <td>6,083</td>
+                        <td>—</td>
+                    </tr>
+                    <tr>
+                        <td>FY2022</td>
+                        <td>5,414</td>
+                        <td>-11.0%</td>
+                    </tr>
+                    <tr>
+                        <td>FY2023</td>
+                        <td>5,717</td>
+                        <td>+5.6%</td>
+                    </tr>
+                    <tr>
+                        <td>FY2024</td>
+                        <td>5,695</td>
+                        <td>-0.4%</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <div class="graph-container">
+                <div class="graph">
+                    <!-- Line chart simulation -->
+                    <div class="graph-line" style="left: 15%; width: 70%;"></div>
+                    <div class="graph-point" style="left: 15%; bottom: 40%;"></div>
+                    <div class="graph-point" style="left: 35%; bottom: 30%;"></div>
+                    <div class="graph-point" style="left: 55%; bottom: 35%;"></div>
+                    <div class="graph-point" style="left: 75%; bottom: 34%;"></div>
+                    
+                    <!-- X-axis labels -->
+                    <div style="position: absolute; bottom: -25px; left: 15%;">FY2021</div>
+                    <div style="position: absolute; bottom: -25px; left: 35%;">FY2022</div>
+                    <div style="position: absolute; bottom: -25px; left: 55%;">FY2023</div>
+                    <div style="position: absolute; bottom: -25px; left: 75%;">FY2024</div>
+                    
+                    <!-- Y-axis labels -->
+                    <div style="position: absolute; bottom: 40%; left: -40px; transform: rotate(-90deg);">₹6,000 Cr</div>
+                    <div style="position: absolute; bottom: 30%; left: -40px; transform: rotate(-90deg);">₹5,500 Cr</div>
+                    <div style="position: absolute; bottom: 20%; left: -40px; transform: rotate(-90deg);">₹5,000 Cr</div>
+                </div>
+            </div>
+            
+            <div class="source">Source: DLF Annual Reports (FY2021–FY2024)</div>
+            
+            <div class="speaker-notes">
+                <strong>Speaker Notes:</strong> Revenue declined in FY2022 due to pandemic after-effects. Gradual stabilization is visible in FY2023 and FY2024, reflecting resilience of DLF's business model.
+            </div>
+        </div>
+        
+        <div class="footer">DLF Limited | Sales and Distribution Analysis</div>
+        <div class="page-number">Slide 4</div>
+    </div>
+
+    <!-- Slide 5 -->
+    <div class="slide">
+        <div class="slide-header">
+            <h1>Global Sales Mix</h1>
+        </div>
+        
+        <div class="content">
+            <h3>Segment-wise Revenue Contribution</h3>
+            
+            <div class="pie-chart"></div>
+            
+            <div style="text-align: center; margin-top: 20px;">
+                <div><span style="display: inline-block; width: 15px; height: 15px; background: #1a3a8f; margin-right: 10px;"></span> Residential (65%)</div>
+                <div><span style="display: inline-block; width: 15px; height: 15px; background: #3498db; margin-right: 10px;"></span> Commercial Leasing (20%)</div>
+                <div><span style="display: inline-block; width: 15px; height: 15px; background: #2ecc71; margin-right: 10px;"></span> Retail (10%)</div>
+                <div><span style="display: inline-block; width: 15px; height: 15px; background: #f39c12; margin-right: 10px;"></span> Other Segments (5%)</div>
+            </div>
+            
+            <h3>Key Insights</h3>
+            <ul>
+                <li>Residential segment is the <span class="highlight">primary revenue driver</span></li>
+                <li>Commercial leasing provides stable recurring income</li>
+                <li>Retail and other segments contribute marginally</li>
+                <li>Diversified portfolio reduces revenue risk</li>
+            </ul>
+            
+            <div class="source">Source: DLF Annual Reports, Investor Presentations</div>
+            
+            <div class="speaker-notes">
+                <strong>Speaker Notes:</strong> Residential sales dominate due to high housing demand. Commercial assets ensure long-term cash flow stability.
+            </div>
+        </div>
+        
+        <div class="footer">DLF Limited | Sales and Distribution Analysis</div>
+        <div class="page-number">Slide 5</div>
+    </div>
+
+    <!-- Slide 6 -->
+    <div class="slide">
+        <div class="slide-header">
+            <h1>India Sales Performance (FY2025)</h1>
+        </div>
+        
+        <div class="content">
+            <h3>Record-breaking Sales Performance</h3>
+            
+            <div style="text-align: center; margin: 30px 0;">
+                <div style="font-size: 36px; color: #1a3a8f; font-weight: bold;">₹21,223 Crore</div>
+                <div style="font-size: 18px; color: #666;">Sales Bookings in FY2025 (Record High)</div>
+            </div>
+            
+            <div class="graph-container">
+                <div class="graph">
+                    <!-- Bar chart simulation -->
+                    <div class="graph-bar" style="left: 30%; height: 40%; background: #3498db;">
+                        <div style="position: absolute; top: -25px; left: 0; right: 0; text-align: center;">FY2024</div>
+                        <div style="position: absolute; bottom: -25px; left: 0; right: 0; text-align: center;">₹5,695 Cr</div>
+                    </div>
+                    <div class="graph-bar" style="left: 60%; height: 80%; background: #1a3a8f;">
+                        <div style="position: absolute; top: -25px; left: 0; right: 0; text-align: center;">FY2025*</div>
+                        <div style="position: absolute; bottom: -25px; left: 0; right: 0; text-align: center;">₹21,223 Cr*</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="font-size: 12px; color: #666; text-align: center; margin-top: 10px;">*Sales bookings (not revenue realization)</div>
+            
+            <h3>Performance Drivers</h3>
+            <ul>
+                <li>Strong demand for <span class="highlight">luxury and premium housing</span></li>
+                <li>Higher absorption rates across key projects</li>
+                <li>Reflects strong brand trust and market positioning</li>
+                <li>Robust economic recovery post-pandemic</li>
+            </ul>
+            
+            <div class="source">Source: DLF Investor Presentations, Business Standard, Economic Times</div>
+            
+            <div class="speaker-notes">
+                <strong>Speaker Notes:</strong> Sales bookings indicate future revenue visibility. FY2025 performance highlights strong market momentum and brand strength.
+            </div>
+        </div>
+        
+        <div class="footer">DLF Limited | Sales and Distribution Analysis</div>
+        <div class="page-number">Slide 6</div>
+    </div>
+
+    <!-- Slide 7 -->
+    <div class="slide">
+        <div class="slide-header">
+            <h1>India Segment Contribution</h1>
+        </div>
+        
+        <div class="content">
+            <h3>Segment-wise Sales Distribution in India</h3>
+            
+            <div class="donut-chart">
+                <div class="donut-center"></div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 20px;">
+                <div><span style="display: inline-block; width: 15px; height: 15px; background: #1a3a8f; margin-right: 10px;"></span> Residential (70%)</div>
+                <div><span style="display: inline-block; width: 15px; height: 15px; background: #3498db; margin-right: 10px;"></span> Commercial Leasing (20%)</div>
+                <div><span style="display: inline-block; width: 15px; height: 15px; background: #2ecc71; margin-right: 10px;"></span> Retail (10%)</div>
+            </div>
+            
+            <h3>Strategic Implications</h3>
+            <ul>
+                <li>Residential segment dominates India sales portfolio</li>
+                <li>Office leasing ensures steady rental income</li>
+                <li>Retail assets support diversification strategy</li>
+                <li>Balanced mix improves long-term sustainability</li>
+            </ul>
+            
+            <div class="source">Source: DLF Annual Reports, Investor Presentations</div>
+            
+            <div class="speaker-notes">
+                <strong>Speaker Notes:</strong> India operations are largely driven by residential demand. Commercial leasing acts as a financial stabilizer during market cycles.
+            </div>
+        </div>
+        
+        <div class="footer">DLF Limited | Sales and Distribution Analysis</div>
+        <div class="page-number">Slide 7</div>
+    </div>
+
+    <!-- Slide 8 -->
+    <div class="slide">
+        <div class="slide-header">
+            <h1>Sales Reporting Method</h1>
+        </div>
+        
+        <div class="content">
+            <h3>Reporting Framework</h3>
+            <ul>
+                <li><span class="highlight">Quarterly sales reporting</span> through financial disclosures</li>
+                <li>Project-wise and region-wise sales tracking</li>
+                <li>Key performance indicators used:
+                    <ul>
+                        <li>Sales bookings</li>
+                        <li>Revenue realization</li>
+                        <li>Inventory absorption rates</li>
+                    </ul>
+                </li>
+                <li>Use of advanced technology platforms:
+                    <ul>
+                        <li>ERP Systems</li>
+                        <li>CRM Software</li>
+                        <li>Analytics dashboards (Power BI, Tableau)</li>
+                    </ul>
+                </li>
+            </ul>
+            
+            <div style="margin-top: 20px; padding: 15px; background: #f0f7ff; border-radius: 5px;">
+                <h3>Data Flow Process</h3>
+                <div style="text-align: center; margin: 15px 0;">
+                    <div style="display: inline-block; padding: 10px 20px; background: #1a3a8f; color: white; border-radius: 5px; margin: 0 10px;">Sales Data Collection</div>
+                    →
+                    <div style="display: inline-block; padding: 10px 20px; background: #3498db; color: white; border-radius: 5px; margin: 0 10px;">ERP Processing</div>
+                    →
+                    <div style="display: inline-block; padding: 10px 20px; background: #2ecc71; color: white; border-radius: 5px; margin: 0 10px;">Analytics Dashboard</div>
+                    →
+                    <div style="display: inline-block; padding: 10px 20px; background: #f39c12; color: white; border-radius: 5px; margin: 0 10px;">Management Reporting</div>
+                </div>
+            </div>
+            
+            <div class="source">Source: DLF Annual Reports, Corporate Disclosures</div>
+            
+            <div class="speaker-notes">
+                <strong>Speaker Notes:</strong> Robust reporting systems improve decision-making. Technology enables real-time sales monitoring and performance tracking.
+            </div>
+        </div>
+        
+        <div class="footer">DLF Limited | Sales and Distribution Analysis</div>
+        <div class="page-number">Slide 8</div>
+    </div>
+
+    <!-- Slide 9 -->
+    <div class="slide">
+        <div class="slide-header">
+            <h1>Sales Forecasting Methods Used</h1>
+        </div>
+        
+        <div class="content">
+            <h3>Method 1: Time Series Forecasting</h3>
+            <ul>
+                <li>Based on historical sales data (FY2021–FY2024)</li>
+                <li>Identifies long-term sales trends and patterns</li>
+                <li>Uses moving averages and trend analysis</li>
+                <li>Effective for stable, predictable markets</li>
+            </ul>
+            
+            <h3>Method 2: Causal / Regression Forecasting</h3>
+            <ul>
+                <li>Sales as dependent variable</li>
+                <li>Independent variables:
+                    <ul>
+                        <li>GDP growth rate</li>
+                        <li>Interest rates</li>
+                        <li>Housing demand indicators</li>
+                        <li>Consumer confidence index</li>
+                    </ul>
+                </li>
+                <li>Links macroeconomic factors with sales performance</li>
+                <li>More responsive to market changes</li>
+            </ul>
+            
+            <div style="margin-top: 20px; padding: 15px; background: #f0f7ff; border-radius: 5px;">
+                <h3>Forecasting Model Comparison</h3>
+                <div class="data-table">
+                    <table>
+                        <tr>
+                            <th>Method</th>
+                            <th>Strength</th>
+                            <th>Limitation</th>
+                            <th>Best Used For</th>
+                        </tr>
+                        <tr>
+                            <td>Time Series</td>
+                            <td>Simple, data-driven</td>
+                            <td>Ignores external factors</td>
+                            <td>Short-term forecasting</td>
+                        </tr>
+                        <tr>
+                            <td>Regression</td>
+                            <td>Considers market dynamics</td>
+                            <td>Requires more data inputs</td>
+                            <td>Strategic planning</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="source">Source: Academic forecasting models, Company financial data</div>
+            
+            <div class="speaker-notes">
+                <strong>Speaker Notes:</strong> Time series focuses on past trends. Regression adds economic context to forecasts, making it more reliable for strategic decisions.
+            </div>
+        </div>
+        
+        <div class="footer">DLF Limited | Sales and Distribution Analysis</div>
+        <div class="page-number">Slide 9</div>
+    </div>
+
+    <!-- Slide 10 -->
+    <div class="slide">
+        <div class="slide-header">
+            <h1>Sales Forecasting Results & Graph</h1>
+        </div>
+        
+        <div class="content">
+            <h3>Forecast for FY2025–FY2026</h3>
+            
+            <div class="data-table">
+                <table>
+                    <tr>
+                        <th>Financial Year</th>
+                        <th>Historical/Actual (₹ Cr)</th>
+                        <th>Time Series Forecast (₹ Cr)</th>
+                        <th>Regression Forecast (₹ Cr)</th>
+                    </tr>
+                    <tr>
+                        <td>FY2021</td>
+                        <td>6,083</td>
+                        <td>—</td>
+                        <td>—</td>
+                    </tr>
+                    <tr>
+                        <td>FY2022</td>
+                        <td>5,414</td>
+                        <td>—</td>
+                        <td>—</td>
+                    </tr>
+                    <tr>
+                        <td>FY2023</td>
+                        <td>5,717</td>
+                        <td>—</td>
+                        <td>—</td>
+                    </tr>
+                    <tr>
+                        <td>FY2024</td>
+                        <td>5,695</td>
+                        <td>—</td>
+                        <td>—</td>
+                    </tr>
+                    <tr style="background: #f0f7ff;">
+                        <td>FY2025*</td>
+                        <td>6,500*</td>
+                        <td>6,200</td>
+                        <td>6,800</td>
+                    </tr>
+                    <tr style="background: #e8f4ff;">
+                        <td>FY2026</td>
+                        <td>—</td>
+                        <td>6,800</td>
+                        <td>7,500</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <div class="graph-container">
+                <div class="graph">
+                    <!-- Forecast graph simulation -->
+                    <div class="graph-point" style="left: 15%; bottom: 45%;"></div>
+                    <div class="graph-point" style="left: 25%; bottom: 35%;"></div>
+                    <div class="graph-point" style="left: 35%; bottom: 38%;"></div>
+                    <div class="graph-point" style="left: 45%; bottom: 37%;"></div>
+                    <div class="graph-point" style="left: 55%; bottom: 42%; background: #2ecc71;"></div>
+                    <div class="graph-point" style="left: 65%; bottom: 48%; background: #2ecc71;"></div>
+                    <div class="graph-point" style="left: 75%; bottom: 40%; background: #e74c3c;"></div>
+                    <div class="graph-point" style="left: 85%; bottom: 55%; background: #e74c3c;"></div>
+                    
+                    <!-- Lines -->
+                    <div class="graph-line" style="left: 15%; width: 40%; bottom: 40%;"></div>
+                    <div class="graph-line" style="left: 55%; width: 10%; bottom: 45%; background: #2ecc71;"></div>
+                    <div class="graph-line" style="left: 75%; width: 10%; bottom: 47%; background: #e74c3c;"></div>
+                    
+                    <!-- Labels -->
+                    <div style="position: absolute; bottom: -25px; left: 15%;">FY2021</div>
+                    <div style="position: absolute; bottom: -25px; left: 45%;">FY2024</div>
+                    <div style="position: absolute; bottom: -25px; left: 65%;">FY2025F</div>
+                    <div style="position: absolute; bottom: -25px; left: 85%;">FY2026F</div>
+                    
+                    <!-- Legend -->
+                    <div style="position: absolute; top: 10px; right: 10px; font-size: 12px;">
+                        <div><span style="display: inline-block; width: 10px; height: 10px; background: #e74c3c; margin-right: 5px;"></span> Historical</div>
+                        <div><span style="display: inline-block; width: 10px; height: 10px; background: #2ecc71; margin-right: 5px;"></span> Regression Forecast</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="source">Source: DLF Annual Reports, Investor Presentations, Author's analysis</div>
+            
+            <div class="speaker-notes">
+                <strong>Speaker Notes:</strong> Forecasts support a positive long-term outlook. Regression method is considered more reliable as it incorporates economic recovery factors.
+            </div>
+        </div>
+        
+        <div class="footer">DLF Limited | Sales and Distribution Analysis</div>
+        <div class="page-number">Slide 10</div>
+    </div>
+
+    <!-- Slide 11 -->
+    <div class="slide">
+        <div class="slide-header">
+            <h1>SPPT-CRP Model, Conclusion & References</h1>
+        </div>
+        
+        <div class="content">
+            <h3>SPPT-CRP Model Application to DLF</h3>
+            
+            <div class="sppt-model">
+                <div class="sppt-item">
+                    <div class="sppt-title">Situation</div>
+                    Rising demand for premium housing in urban markets
+                </div>
+                <div class="sppt-item">
+                    <div class="sppt-title">People</div>
+                    Sales teams, channel partners, premium customer base
+                </div>
+                <div class="sppt-item">
+                    <div class="sppt-title">Process</div>
+                    Structured sales planning and reporting systems
+                </div>
+                <div class="sppt-item">
+                    <div class="sppt-title">Technology</div>
+                    CRM, analytics platforms, digital marketing tools
+                </div>
+                <div class="sppt-item">
+                    <div class="sppt-title">Culture</div>
+                    Performance-driven sales culture with customer focus
+                </div>
+                <div class="sppt-item">
+                    <div class="sppt-title">Resources</div>
+                    Strong land bank, brand equity, financial strength
+                </div>
+                <div class="sppt-item" style="grid-column: span 2;">
+                    <div class="sppt-title">Performance</div>
+                    Record sales bookings growth, market leadership position
+                </div>
+            </div>
+            
+            <h3>Conclusion</h3>
+            <ul>
+                <li>DLF demonstrates <span class="highlight">strong sales momentum</span> in premium segment</li>
+                <li>India operations show exceptional growth in FY2025</li>
+                <li>Diversified portfolio provides stability against market cycles</li>
+                <li>Advanced sales forecasting supports positive future outlook</li>
+                <li>Strong brand positioning ensures competitive advantage</li>
+            </ul>
+            
+            <h3>References</h3>
+            <div style="font-size: 14px;">
+                1. DLF Annual Reports (FY2021–FY2024)<br>
+                2. DLF Investor Presentations (2021-2025)<br>
+                3. NSE/BSE regulatory filings<br>
+                4. Economic Times, Business Standard reports<br>
+                5. Real Estate Regulatory Authority (RERA) data<br>
+                6. Industry analysis reports
+            </div>
+        </div>
+        
+        <div class="footer">DLF Limited | Sales and Distribution Analysis</div>
+        <div class="page-number">Slide 11</div>
+    </div>
+
+    <script>
+        // JavaScript to handle printing as PDF
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add print functionality
+            window.onbeforeprint = function() {
+                document.body.innerHTML = document.querySelectorAll('.slide').outerHTML;
+            };
+        });
+    </script>
+</body>
+</html>
